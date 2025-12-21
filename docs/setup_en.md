@@ -17,7 +17,7 @@ an experience customized for their taste, and different players in the same mult
 
 You can customize your options by using the Option Creator which is built into the Archipelago Client.
 
-You can always go ahead and use the yaml which is found [here](https://github.com/thom2305/PZArchipelago/tree/main/worlds/projectzomboid/docs/Project%20Zomboid.yaml)
+You can always go ahead and use the yaml which is found [here](https://github.com/thom2305/ProjectZomboidAPWorld/tree/main/docs/Project%20Zomboid.yaml)
 
 ### Connect to the MultiServer
 
