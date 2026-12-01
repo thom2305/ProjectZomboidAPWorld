@@ -3,8 +3,8 @@
 ## Required Software
 
 - Project Zomboid, Build 42
-- The ZombieBuddy mod, installed as its own instructions say
-- The Archipelago mod for Project Zomboid
+- The [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) mod, installed as its own instructions say
+- The [Archipelago mod for Project Zomboid](https://github.com/thom2305/ProjectZomboidAPMod/releases/latest)
 - [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases), only needed to create your YAML file and to
   generate or host a game
 
