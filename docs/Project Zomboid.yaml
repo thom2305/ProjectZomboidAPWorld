@@ -32,7 +32,9 @@ description: Default Project Zomboid Template
 
 game: Project Zomboid
 requires:
-  version: 0.6.5 # Version of Archipelago required for this yaml to work as expected.
+  version: 0.6.6 # Version of Archipelago required for this yaml to work as expected.
+  game:
+    Project Zomboid: 0.1.1 # Version of the world required for this yaml to work as expected.
 
 Project Zomboid:
   ################
@@ -63,21 +65,63 @@ Project Zomboid:
     full: 50
     minimal: 0
 
+  EnableKillGoal:
+    # Enable kill goal as a victory condition.
+    'false': 0
+    'true': 50
+
+  EnableSkillGoal:
+    # Enable skill completion as a victory condition.
+    'false': 50
+    'true': 0
+
+  EnableBookLocations:
+    # Each skill book volume (Vol.1-5) is a separate check.
+    # Books give no XP multiplier any more: they are only locations.
+    'false': 0
+    'true': 50
+
+  EnableMagazineLocations:
+    # Reading a recipe magazine sends a location check.
+    # Its recipes come from the matching Magazine item, which can be anywhere in the multiworld.
+    'false': 0
+    'true': 50
+
+  DeathLink:
+    # When you die, everyone who enabled death link dies. Of course, the reverse is true too.
+    'false': 50
+    'true': 0
+
   KillsRequired:
     # How many zombies you must kill to achieve victory.
+    # Only used if Kill Goal is enabled.
     #
     # You can define additional values between the minimum and maximum values.
     # Minimum value is 1
-    # Maximum value is 10000
+    # Maximum value is 500000
     100: 50
     random: 0
     random-low: 0 # random value weighted towards lower values
     random-high: 0 # random value weighted towards higher values
-    random-range-1-10000: 0 # random value between 1 and 10000
+    random-range-1-500000: 0 # random value between 1 and 500000
+
+  RequiredCompletedSkills:
+    # Amount of Skills to be completed to achieve victory.
+    # Completed skills mean reaching the amount of checks set in ChecksPerSkills.
+    # Only used if Skill Goal is enabled.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 35
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-35: 0 # random value between 1 and 35
 
   MilestoneInterval:
     # How often (in % of the goal) you receive a new location check.
-    # If set to 1, you get a check every 1%. 
+    # If set to 1, you get a check every 1%.
     # If set to 5, you get a check every 5%.
     #
     # You can define additional values between the minimum and maximum values.
@@ -89,41 +133,529 @@ Project Zomboid:
     random-high: 0 # random value weighted towards higher values
     random-range-1-100: 0 # random value between 1 and 100
 
+  XPProgression:
+    # If set on Linear, your checks will require the same amount of XP for each check.
+    # If set on Exponential, your checks will require higher and higher amounts of XP.
+    # If set on Vanilla, it will require the same amount as PZ default XP requirements.
+    linear: 0
+    exponential: 0
+    vanilla: 50
+
+  MaxXPRequired:
+    # The Total XP required for one skill.
+    # Default is same as vanilla: 32775
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 2147483646
+    32775: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-2147483646: 0 # random value between 1 and 2147483646
+
+  ChecksPerSkills:
+    # The amount of checks per skill.
+    # Default is same as vanilla: 10
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    10: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  StarterRecipes:
+    # Every recipe starts locked and is unlocked by "Progressive <Category> Recipes" items (hard mode).
+    # If enabled, a small starter set stays unlocked from the beginning: opening and slicing food, unpacking
+    # boxes, ripping clothes, bandages, campfire and barricades.
+    'false': 50
+    'true': 0
+
+  ExtremeMode:
+    # NOT RECOMMENDED. Everything edible and drinkable is locked, even tap and rain water, until 8 items unlock it:
+    # Water, Other Drinks, Canned Food, Fruit and Vegetables, Meat and Fish, Bread and Grains, Snacks and Sweets,
+    # Cooked Meals. Medicine is not locked. Expect to lose several characters before they arrive.
+    # These items come first: they are placed as early as possible, and in the other players' games if there are any.
+    'false': 50
+    'true': 0
+
+  UtilityMode:
+    # How the water and electricity items work (water and electricity always have their own items).
+    # permanent_restore: ONE restore item per utility turns it on for good; each outage item cuts it for some days.
+    # permanent_loss: several restore items give some days of service each; ONE loss item per utility cuts it
+    #     for good (and cancels a running restore) until a restore arrives.
+    # all_timed: restores give some days of service, outages cut it for some days. An outage always wins:
+    #     it cancels a running restore, and a restore received during an outage is lost.
+    permanent_restore: 50
+    permanent_loss: 0
+    all_timed: 0
+
+  WaterRestoreDays:
+    # Days of water given by one Water Supply item (modes permanent_loss and all_timed). Restores stack.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 365
+    3: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-365: 0 # random value between 1 and 365
+
+  ElecRestoreDays:
+    # Days of electricity given by one Electricity item (modes permanent_loss and all_timed). Restores stack.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 365
+    3: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-365: 0 # random value between 1 and 365
+
+  WaterOutageDays:
+    # Days the water is cut by one Water Shutoff item (modes permanent_restore and all_timed). Outages stack.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 365
+    2: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-365: 0 # random value between 1 and 365
+
+  ElecOutageDays:
+    # Days the electricity is cut by one Power Outage item (modes permanent_restore and all_timed). Outages stack.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 365
+    2: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-365: 0 # random value between 1 and 365
+
+  WaterRestoreCount:
+    # Number of Water Supply items in the pool (modes permanent_loss and all_timed).
+    # Reduced automatically if the pool has no room for them.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 50
+    6: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-50: 0 # random value between 1 and 50
+
+  ElecRestoreCount:
+    # Number of Electricity items in the pool (modes permanent_loss and all_timed).
+    # Reduced automatically if the pool has no room for them.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 50
+    6: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-50: 0 # random value between 1 and 50
+
+  WaterTrapCount:
+    # Number of Water Shutoff items in the pool (modes permanent_restore and all_timed).
+    # Reduced automatically if the pool has no room for them.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 50
+    4: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-50: 0 # random value between 1 and 50
+
+  ElecTrapCount:
+    # Number of Power Outage items in the pool (modes permanent_restore and all_timed).
+    # Reduced automatically if the pool has no room for them.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 50
+    4: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-50: 0 # random value between 1 and 50
+
+  JunkTrapCount:
+    # Number of Junk items in the pool: useless light items and keys sent to your pouch.
+    # They only take the place of random items, so there can be fewer if the pool has no room.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 100
+    10: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-100: 0 # random value between 0 and 100
+
+  XPMultiplierTier1:
+    # XP multiplier given by the 1st "Progressive <Skill> Multiplier" item of a skill. Same for all skills.
+    # Tiers replace each other (they do not stack). With no item the multiplier is x1.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    3: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  XPMultiplierTier2:
+    # XP multiplier given by the 2nd "Progressive <Skill> Multiplier" item of a skill.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  XPMultiplierTier3:
+    # XP multiplier given by the 3rd "Progressive <Skill> Multiplier" item of a skill.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    8: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  XPMultiplierTier4:
+    # XP multiplier given by the 4th "Progressive <Skill> Multiplier" item of a skill.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    12: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  XPMultiplierTier5:
+    # XP multiplier given by the 5th "Progressive <Skill> Multiplier" item of a skill.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    16: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
   MaxFoodRandom:
     # Maximum amount of food items given when receiving 'Random Food' Check.
     #
     # You can define additional values between the minimum and maximum values.
     # Minimum value is 1
-    # Maximum value is 75
+    # Maximum value is 100
     5: 50
     random: 0
     random-low: 0 # random value weighted towards lower values
     random-high: 0 # random value weighted towards higher values
-    random-range-1-75: 0 # random value between 1 and 75
+    random-range-1-100: 0 # random value between 1 and 100
 
   MaxClothRandom:
     # Maximum amount of Clothing items given when receiving 'Random Cloth' Check.
     #
     # You can define additional values between the minimum and maximum values.
     # Minimum value is 1
-    # Maximum value is 10
+    # Maximum value is 100
     5: 50
     random: 0
     random-low: 0 # random value weighted towards lower values
     random-high: 0 # random value weighted towards higher values
-    random-range-1-10: 0 # random value between 1 and 10
+    random-range-1-100: 0 # random value between 1 and 100
 
   MaxMedicRandom:
     # Maximum amount of Medical items given when receiving 'Random Medic' Check.
     #
     # You can define additional values between the minimum and maximum values.
     # Minimum value is 1
-    # Maximum value is 10
+    # Maximum value is 100
     5: 50
     random: 0
     random-low: 0 # random value weighted towards lower values
     random-high: 0 # random value weighted towards higher values
-    random-range-1-10: 0 # random value between 1 and 10
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxWeaponRandom:
+    # Maximum amount of Weapon items given when receiving 'Random Weapon' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxLiteratureRandom:
+    # Maximum amount of Literature items given when receiving 'Random Literature' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxContainerRandom:
+    # Maximum amount of Container items given when receiving 'Random Container' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxDrainableRandom:
+    # Maximum amount of Drainable items given when receiving 'Random Drainable' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxKeyRandom:
+    # Maximum amount of Key items given when receiving 'Random Key' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxNormalRandom:
+    # Maximum amount of Normal items given when receiving 'Random Normal' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxRadioRandom:
+    # Maximum amount of Radio items given when receiving 'Random Radio' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxAlarmclockRandom:
+    # Maximum amount of Alarmclock items given when receiving 'Random Alarmclock' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxMoveableRandom:
+    # Maximum amount of Moveable items given when receiving 'Random Moveable' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxWeaponpartRandom:
+    # Maximum amount of Weaponpart items given when receiving 'Random Weaponpart' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxMapRandom:
+    # Maximum amount of Map items given when receiving 'Random Map' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxAlarmClockClothingRandom:
+    # Maximum amount of AlarmClockClothing items given when receiving 'Random AlarmClockClothing' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxAmmoRandom:
+    # Maximum amount of ammunition items given when receiving 'Random Ammo' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxToolRandom:
+    # Maximum amount of tool items given when receiving 'Random Tool' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxExplosivesRandom:
+    # Maximum amount of explosive items given when receiving 'Random Explosives' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxMaterialRandom:
+    # Maximum amount of crafting material items given when receiving 'Random Material' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxCarPartRandom:
+    # Maximum amount of car part items given when receiving 'Random Car Part' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxGardeningRandom:
+    # Maximum amount of gardening items given when receiving 'Random Gardening' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxBagRandom:
+    # Maximum amount of bag items given when receiving 'Random Bag' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MaxElectronicsRandom:
+    # Maximum amount of electronics items given when receiving 'Random Electronics' Check.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  MediaMilestoneCount:
+    # Number of media checks. Every different VHS tape, music CD, flier, brochure or comic you watch, listen to or
+    # read sends the next one, whatever its kind. 709 is everything in the game (283 tapes, 69 CDs, 133 fliers and
+    # brochures, 224 comics, build 42.22), 290 is recommended.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 709
+    290: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-709: 0 # random value between 1 and 709
 
   ###########################
   # Item & Location Options #
@@ -137,7 +669,7 @@ Project Zomboid:
     []
 
   start_inventory:
-    # Start with the specified amount of these items. Example: "Bomb: 1"
+    # Start with the specified amount of these items. Example: {Bomb: 1, Arrow: 3}
     {}
 
   start_hints:
