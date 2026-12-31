@@ -40,18 +40,19 @@ if TYPE_CHECKING:
     from . import ProjectZomboidWorld
 
 
+FILLERS = [
+    "Random Food","Random Cloth","Random Medic","Random Weapon",
+    "Random Literature","Random Container","Random Drainable","Random Key",
+    "Random Normal","Random Radio","Random Alarmclock","Random Moveable",
+    "Random Weaponpart","Random Map","Random AlarmClockClothing",
+    "Random Ammo","Random Tool","Random Explosives","Random Material",
+    "Random Car Part","Random Gardening","Random Bag","Random Electronics",
+]
+
+
 def create_itempool(world: "ProjectZomboidWorld") -> List[Item]:
     itempool: List[Item] = []
     locked = 1
-
-    fillers = [
-        "Random Food","Random Cloth","Random Medic","Random Weapon",
-        "Random Literature","Random Container","Random Drainable","Random Key",
-        "Random Normal","Random Radio","Random Alarmclock","Random Moveable",
-        "Random Weaponpart","Random Map","Random AlarmClockClothing",
-        "Random Ammo","Random Tool","Random Explosives","Random Material",
-        "Random Car Part","Random Gardening","Random Bag","Random Electronics",
-    ]
 
     world.multiworld.get_location("Goal Reached", world.player).place_locked_item(
         create_item(world, "Victory"))
@@ -108,7 +109,7 @@ def create_itempool(world: "ProjectZomboidWorld") -> List[Item]:
     for name in extreme_items + magazine_items + skill_items + utility_items + trait_items + extras + junk_items:
         itempool.append(create_item(world, name))
     for _ in range(room - len(junk_items)):
-        itempool.append(create_item(world, world.random.choice(fillers)))
+        itempool.append(create_item(world, world.random.choice(FILLERS)))
 
     return itempool
 

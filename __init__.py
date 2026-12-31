@@ -3,7 +3,7 @@ from worlds.AutoWorld import World, CollectionState, WebWorld
 from typing import Dict
 
 from .Locations import get_location_names, get_location_table
-from .Items import create_item, create_itempool, item_table, EXTREME_ITEMS
+from .Items import create_item, create_itempool, item_table, EXTREME_ITEMS, FILLERS
 from .Options import ProjectZomboidOptions, EnableBookLocations, EnableMagazineLocations, DeathLink
 from .Regions import create_regions
 from .Rules import set_rules
@@ -49,6 +49,9 @@ class ProjectZomboidWorld(World):
 
     def create_item(self, name: str) -> Item:
         return create_item(self, name)
+
+    def get_filler_item_name(self) -> str:
+        return self.random.choice(FILLERS)
 
     def create_regions(self):
         create_regions(self)
